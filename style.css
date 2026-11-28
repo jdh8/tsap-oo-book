@@ -30,7 +30,7 @@ em {
 /* Tables */
 table td,
 table thead th {
-	padding: 3px 12px;
+	padding: 5px 12px;
 }
 
 .table-wrapper {
