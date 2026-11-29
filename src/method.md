@@ -60,7 +60,7 @@
 | [手牌只會變少](shrink.md)、[十胡從哪裡來](ten.md) | 6.6 胡、7.3 張散牌 | 發牌統計 | 100,000 | 20261118 | `6428dab` |
 | [求快還是求大](payoff.md)、[十胡從哪裡來](ten.md) | 98.2% 有人胡、12.0 胡、胡牌的牌組 | 自對局，桌面版 `ExpectBot` | 20,000 | 20261117 | `35acdc7` |
 | [十胡從哪裡來](ten.md) | 3.8% 只能靠將士象 | 從規則精確計算 | — | — | — |
-| [三七二十一](seven.md)、[十胡從哪裡來](ten.md) | 胡牌的配方、多出來的對子、發到的將帥和胡牌的比例 | 自對局，`HeuristicBot` | 20,000 | 1795000000 | `6d5a2a8` |
+| [三七二十一](seven.md)、[十胡從哪裡來](ten.md) | 胡牌的配方、多出來的對子、發到的將帥和胡牌的比例 | 自對局，桌面版 `ExpectBot` | 20,000 | 1795000000 | `35acdc7` |
 | [將帥](generals.md) | 1,000,000 局沒有相公 | 自對局，`HeuristicBot` | 1,000,000 | 0 | `44d3dab` |
 | [求快還是求大](payoff.md) | 兵卒、士象、車馬炮被胡的比例 | 危險度，`HeuristicBot` | 20,000 | 20261116 | `3526146` |
 | [求快還是求大](payoff.md) | 1 胡值 1.4 分、散牌 2.2 分、越晚越不值錢 | 擬合，`HeuristicBot` | 60,000 | 20261119 | `10a046f`、`fc6ca57` |
@@ -72,7 +72,7 @@
 cargo run --release --example dealt -- 100000 20261118
 BOT=desktop cargo run --release --example arena -- 20000 0 20261117
 python3 stranded.py
-cargo run --release --example census -- 20000 1795000000
+BOT=desktop cargo run --release --example census -- 20000 1795000000
 cargo run --release --example arena -- 1000000
 cargo run --release --example danger -- 20000 20261116
 cargo run --release --example fit -- 60000 20261119
