@@ -31,7 +31,7 @@
 
 **發牌統計**。只發牌，不打牌，統計手牌的胡數和散牌。這種數字只和規則有關，和誰來打無關。
 
-**自對局統計**。四個相同的電腦打很多局，統計結局。
+**自對局統計**。四個相同的電腦打很多局，統計結局。統計的也可以是每一次選擇：遇到某種時機，電腦怎麼打，同樣的時機再問另一個電腦會怎麼打。表裡標著「並排」的就是這種，它只說明兩個電腦各怎麼打，沒有比較得分。
 
 **危險度**。四個電腦對打，在每一次打牌的時機，檢查每一種牌此刻落地會不會被胡。
 
@@ -63,6 +63,7 @@
 | [三七二十一](seven.md)、[十胡從哪裡來](ten.md) | 胡牌的配方、多出來的對子、發到的將帥和胡牌的比例 | 自對局，桌面版 `ExpectBot` | 20,000 | 1795000000 | `35acdc7` |
 | [將帥](generals.md) | 1,000,000 局沒有相公 | 自對局，`HeuristicBot` | 1,000,000 | 0 | `44d3dab` |
 | [求快還是求大](payoff.md) | 兵卒、士象、車馬炮被胡的比例 | 危險度，桌面版 `ExpectBot` | 20,000 | 20261116 | `35acdc7` |
+| [吃，還是等摸牌](eat.md)、[聽牌](waiting.md)、[求快還是求大](payoff.md) | 吃進已成組的牌、留下聽牌的那一張、孤張打哪一類 | 自對局，桌面版 `ExpectBot`，並排 `HeuristicBot` | 10,000 | 1806000000 | `3b70ddc` |
 | [求快還是求大](payoff.md) | 1 胡值 1.4 分、散牌 2.2 分、越晚越不值錢 | 擬合，`HeuristicBot` | 60,000 | 20261119 | `10a046f`、`fc6ca57` |
 | [對子能吃幾個](material/pairs.md) | 各種聽法胡牌的比例、超支的對子吃了 18.8% | `ExpectBot` 坐一家的對局 | 20,000 | 1796461521 | `8dc900b` |
 | [對子能吃幾個](material/pairs.md) | 超支的對子原本吃了 24.9% | 同上 | 20,000 | 1797200000 | `b95dde4` |
@@ -75,6 +76,7 @@ python3 stranded.py
 BOT=desktop cargo run --release --example census -- 20000 1795000000
 cargo run --release --example arena -- 1000000
 BOT=desktop cargo run --release --example danger -- 20000 20261116
+BOT=desktop cargo run --release --example habits -- 10000 1806000000 > habits.csv && python3 research/habits.py habits.csv
 cargo run --release --example fit -- 60000 20261119
 cargo run --release --example overspend -- 20000 1796461521 > pairs.csv 2> waiting.csv
 ```
