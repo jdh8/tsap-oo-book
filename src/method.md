@@ -65,7 +65,8 @@
 | [求快還是求大](payoff.md) | 兵卒、士象、車馬炮被胡的比例 | 危險度，桌面版 `ExpectBot` | 20,000 | 20261116 | `35acdc7` |
 | [吃，還是等摸牌](eat.md)、[聽牌](waiting.md)、[求快還是求大](payoff.md) | 吃進已成組的牌、留下聽牌的那一張、孤張打哪一類 | 自對局，桌面版 `ExpectBot`，並排 `HeuristicBot` | 10,000 | 1806000000 | `3b70ddc` |
 | [求快還是求大](payoff.md) | 1 胡值 1.4 分、散牌 2.2 分、越晚越不值錢 | 擬合，`HeuristicBot` | 60,000 | 20261119 | `10a046f`、`fc6ca57` |
-| [對子能吃幾個](material/pairs.md) | 各種聽法胡牌的比例、超支的對子吃了 18.8% | `ExpectBot` 坐一家的對局 | 20,000 | 1796461521 | `8dc900b` |
+| [對子能吃幾個](material/pairs.md) | 各種聽法胡牌的比例、各種對子吃了幾成 | 自對局，桌面版 `ExpectBot`，只記其中一家 | 20,000 | 1796461521 | `3b70ddc` |
+| [對子能吃幾個](material/pairs.md) | 超支的對子吃了 18.8% | 桌面版 `ExpectBot` 坐一家，另外三家 `HeuristicBot` | 20,000 | 1796461521 | `8dc900b` |
 | [對子能吃幾個](material/pairs.md) | 超支的對子原本吃了 24.9% | 同上 | 20,000 | 1797200000 | `b95dde4` |
 | [各地規則](variants.md) | 一局摸 12 張、流局 3.2%、3.5%、3.8% | 自對局，`HeuristicBot` | 每種桌 2,000 | 7 | `107032c` |
 
@@ -78,10 +79,11 @@ cargo run --release --example arena -- 1000000
 BOT=desktop cargo run --release --example danger -- 20000 20261116
 BOT=desktop cargo run --release --example habits -- 10000 1806000000 > habits.csv && python3 research/habits.py habits.csv
 cargo run --release --example fit -- 60000 20261119
-cargo run --release --example overspend -- 20000 1796461521 > pairs.csv 2> waiting.csv
+BOT=desktop cargo run --release --example overspend -- 20000 1796461521 > pairs.csv 2> waiting.csv
+python3 research/overspend.py pairs.csv waiting.csv
 ```
 
-每一行指令要在表裡那一版的 tsap-oo 執行。`stranded.py` 在本書的原始碼裡，數的是 20 張的發牌，沒有抽樣。`BOT=desktop` 讓四家都是桌面版的 `ExpectBot`，沒有它就是四個 `HeuristicBot`。`44d3dab` 版的 `arena` 只吃局數，種子固定是 0。一局摸幾張牌用的是 tsap-oo 的 `research/dead-tail.patch`，打上之後跑 `length 2000 7`。
+每一行指令要在表裡那一版的 tsap-oo 執行。`stranded.py` 在本書的原始碼裡，數的是 20 張的發牌，沒有抽樣。`BOT=desktop` 讓四家都是桌面版的 `ExpectBot`，沒有它就是四個 `HeuristicBot`。`overspend` 沒有 `BOT=desktop` 時，另外三家是 `HeuristicBot`。最多能胡的胡數變低的對子是 `pairs.csv` 裡 `c0a` 小於 `c0b`、`c0a` 還有 10 以上的那幾列，`research/overspend.py` 沒有印出來。`44d3dab` 版的 `arena` 只吃局數，種子固定是 0。一局摸幾張牌用的是 tsap-oo 的 `research/dead-tail.patch`，打上之後跑 `length 2000 7`。
 
 ### 成對比較
 
