@@ -377,12 +377,13 @@ FIGURES = {
 # The coin of 將帥, twice.  The title of the preface is inlined like the figures and
 # takes the ink of the page.  A tab hands no ink to theme/favicon.svg, so that file
 # flips itself to white on a dark browser, as the icon of mdbook does.
-COIN = """<circle r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+COIN = """<circle r="7" fill="none" stroke="currentColor" stroke-width="2"/>
 <path d="M0,-3l3,3 -3,3 -3,-3z" fill="currentColor"/>
 </svg>
 """
-# The box is the outer edge of the ring: 6.5 and half the stroke
-BOX = 'xmlns="http://www.w3.org/2000/svg" viewBox="-7.25 -7.25 14.5 14.5"'
+# The box is the outer edge of the ring: 7 and half the stroke.  It is 16 units
+# wide so that a 16-pixel favicon puts each edge on a pixel border
+BOX = 'xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 16 16"'
 TITLE = f"""<svg {BOX} width="80" height="80" role="img" aria-label="十胡">
 <!-- Drawn by fig.py: edit the figure there -->
 {COIN}"""
