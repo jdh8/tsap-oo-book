@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 0 704.8 400" width="704.8" height="400" role="img" aria-label="三手 10 胡的牌。上排：將士象和 3 胡的組是 6 張 5 胡，兩張將帥各配一個對子，上限 2 個。中排：四色兵卒配一個對子是 6 張 5 胡，兩張將帥各配一個，上限 3 個。下排：兩個 3 胡的組和一組將士象多出 2 胡，換三個對子，上限 3 個">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 0 704.8 400" width="704.8" height="400" role="img" aria-label="三手 10 胡的牌。上排：將士象和 3 胡的組多出 3 胡，兩張將帥各配一個對子，上限 2 個。中排：四色兵卒配一個對子多出 3 胡，兩張將帥各配一個，上限 3 個。下排：兩個 3 胡的組和一組將士象多出 5 胡，比 3 胡多 2 胡，換三個對子，上限 3 個">
 <!-- Drawn by fig.py: edit the figure there -->
 <g fill="currentColor" stroke="currentColor" stroke-width="1.5">
 <rect x="1.5" y="27.5" width="69" height="69" rx="2" fill-opacity="0.2"/>
@@ -49,8 +49,7 @@
 <rect x="361.5" y="303.5" width="45" height="69" rx="2" fill-opacity="0"/>
 <rect x="425.5" y="303.5" width="69" height="69" rx="2" fill-opacity="0.2"/>
 <rect x="513.5" y="303.5" width="69" height="69" rx="2" fill-opacity="0.2"/>
-<path d="M3,299v-5H157v5" fill="none" stroke-width="1"/>
-<path d="M179,299v-5H245v5" fill="none" stroke-width="1"/>
+<path d="M3,299v-5H245v5" fill="none" stroke-width="1"/>
 <path d="M267,299v-5H405v5" fill="none" stroke-width="1"/>
 <path d="M427,299v-5H581v5" fill="none" stroke-width="1"/>
 </g>
@@ -62,7 +61,7 @@
 <text x="388" y="116" font-weight="bold">1</text>
 <text x="476" y="116" font-weight="bold">1</text>
 <text x="564" y="116" font-weight="bold">1</text>
-<text x="80" y="13">6 張 5 胡</text>
+<text x="80" y="13">多 3 胡，剛好夠</text>
 <text x="256" y="13">將帥各配一個</text>
 <text x="476" y="13">剩下三組</text>
 <text x="72" y="254" font-weight="bold">5</text>
@@ -71,7 +70,7 @@
 <text x="372" y="254" font-weight="bold">1</text>
 <text x="460" y="254" font-weight="bold">1</text>
 <text x="548" y="254" font-weight="bold">1</text>
-<text x="72" y="151">6 張 5 胡，對子算一個</text>
+<text x="72" y="151">多 3 胡，對子算一個</text>
 <text x="240" y="151">將帥各配一個</text>
 <text x="460" y="151">剩下三組</text>
 <text x="36" y="392" font-weight="bold">3</text>
@@ -80,8 +79,7 @@
 <text x="336" y="392" font-weight="bold">0</text>
 <text x="460" y="392" font-weight="bold">1</text>
 <text x="548" y="392" font-weight="bold">1</text>
-<text x="80" y="289">6 張 6 胡，多 1 胡</text>
-<text x="212" y="289">多 1 胡</text>
+<text x="124" y="289">多 5 胡，比 3 多 2</text>
 <text x="336" y="289">2 胡換三個對子</text>
 <text x="504" y="289">剩下兩組</text>
 <text x="612" y="68.0" font-size="16" font-weight="bold" text-anchor="start">上限 2 個</text>
