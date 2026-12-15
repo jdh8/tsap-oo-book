@@ -15,6 +15,7 @@
 
 - [手牌只會變少](shrink.md)
 - [三七二十一](seven.md)
+  - [超額胡數（選讀）](seven/excess.md)
 - [十胡從哪裡來](ten.md)
 - [孤張、搭子、對子](material.md)
   - [對子能吃幾個](material/pairs.md)
