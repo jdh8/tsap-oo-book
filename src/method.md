@@ -71,6 +71,7 @@
 | [求快還是求大](payoff.md) | 1 胡值 1.4 分、散牌 2.2 分、越晚越不值錢 | 擬合，`HeuristicBot` | 60,000 | 20261119 | `10a046f`、`fc6ca57` |
 | [手牌只會變少](shrink.md)、[求快還是求大](payoff.md) | 莊家和其他三家胡牌的比例、得分、下一局的莊值 3.6 分 | 自對局，桌面版 `ExpectBot`，固定一家做莊 | 20,000 | 1807100000 | `425cec5` |
 | [對子能吃幾個](material/pairs.md) | 各種聽法胡牌的比例、各種對子吃了幾成 | 自對局，桌面版 `ExpectBot`，只記其中一家 | 20,000 | 1796461521 | `d840bb6` |
+| [對子能吃幾個](material/pairs.md) | 三步數法和精確算法一樣的比例、超支一個的對子吃了幾成 | 自對局，桌面版 `ExpectBot`，只記其中一家 | 20,000 | 2101500000 | `1293d53` |
 | [對子能吃幾個](material/pairs.md) | 超支的對子吃了 18.8% | 桌面版 `ExpectBot` 坐一家，另外三家 `HeuristicBot` | 20,000 | 1796461521 | `8dc900b` |
 | [對子能吃幾個](material/pairs.md) | 超支的對子原本吃了 24.9% | 同上 | 20,000 | 1797200000 | `b95dde4` |
 | [各地規則](variants.md) | 一局摸 12 張、流局 3.2%、3.5%、3.8% | 自對局，`HeuristicBot` | 每種桌 2,000 | 7 | `107032c` |
@@ -85,6 +86,8 @@ BOT=desktop cargo run --release --example danger -- 20000 20261116
 BOT=desktop cargo run --release --example habits -- 10000 1806000000 > habits.csv && python3 research/habits.py habits.csv
 cargo run --release --example fit -- 60000 20261119
 BOT=desktop cargo run --release --example overspend -- 20000 1796461521 > pairs.csv 2> waiting.csv
+python3 research/overspend.py pairs.csv waiting.csv
+BOT=desktop cargo run --release --example overspend -- 20000 2101500000 > pairs.csv 2> waiting.csv
 python3 research/overspend.py pairs.csv waiting.csv
 BOT=desktop cargo run --release --example dealer -- 20000 1807100000
 ```
