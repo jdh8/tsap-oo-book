@@ -74,6 +74,7 @@
 | [對子能吃幾個](material/pairs.md) | 三步數法和精確算法一樣的比例、超支一個的對子吃了幾成 | 自對局，桌面版 `ExpectBot`，只記其中一家 | 20,000 | 2101500000 | `1293d53` |
 | [對子能吃幾個](material/pairs.md) | 超支的對子吃了 18.8% | 桌面版 `ExpectBot` 坐一家，另外三家 `HeuristicBot` | 20,000 | 1796461521 | `8dc900b` |
 | [對子能吃幾個](material/pairs.md) | 超支的對子原本吃了 24.9% | 同上 | 20,000 | 1797200000 | `b95dde4` |
+| [各地規則](variants.md) | 兩張同色配一張異色的兵卒，打單張和打對子打平的倍數 | 自對局，桌面版 `ExpectBot`，底 1 加點花，每次時機重洗 32 次 | 600,000 | 1797717061 | `accdd51`，加上 `855c2a9` 的 `soldiers` |
 | [各地規則](variants.md) | 一局摸 12 張、流局 3.2%、3.5%、3.8% | 自對局，`HeuristicBot` | 每種桌 2,000 | 7 | `107032c` |
 
 ```sh
@@ -90,6 +91,8 @@ python3 research/overspend.py pairs.csv waiting.csv
 BOT=desktop cargo run --release --example overspend -- 20000 2101500000 > pairs.csv 2> waiting.csv
 python3 research/overspend.py pairs.csv waiting.csv
 BOT=desktop cargo run --release --example dealer -- 20000 1807100000
+cargo run --release --features peek --example soldiers -- 600000 1797717061 32 > soldiers.csv
+python3 research/soldiers.py soldiers.csv
 ```
 
 每一行指令要在表裡那一版的 tsap-oo 執行，幾點補充：
@@ -99,6 +102,7 @@ BOT=desktop cargo run --release --example dealer -- 20000 1807100000
 - 最多能胡的胡數變低的對子是 `pairs.csv` 裡 `c0a` 小於 `c0b`、`c0a` 還有 10 以上的那幾列，`research/overspend.py` 沒有印出來。
 - `44d3dab` 版的 `arena` 只吃局數，種子固定是 0。
 - 一局摸幾張牌用的是 tsap-oo 的 `research/dead-tail.patch`，打上之後跑 `length 2000 7`。
+- 兵卒的打平倍數由 `research/soldiers.py` 算出，信賴區間是另外依局重抽 4,000 次算的，寫在 tsap-oo 的 `research/soldiers.md`。
 - 莊家的成績用的是 tsap-oo 的 `research/dealer.patch`，打上之後才有 `dealer`。
 
 ### 成對比較
@@ -148,6 +152,6 @@ SEED_BASE=1794765506 RESHUFFLE=0 ab/run.sh 200000 6fc8f21
 - **對手是同一個電腦**。真人的習慣不同，尤其是留牌的習慣，會改變單吊和對倒的機率。
 - **危險度的樣本彼此相關**。同一局裡相鄰的幾次打牌，檢查的幾乎是同樣的手牌，所以書裡只把差距很大的結果當成結論。
 - **提示的數字是模型的期望得分**。模型不猜別人的手牌，實際的得分不一定照它走。
-- **量的都是四人十胡**。兩人桌、三人桌和八胡的規則 tsap-oo 都有，電腦的打法卻大多是照四人十胡調的。小桌每個人輪到的次數多，公開的牌輪得到自己吃的機會也高得多，書裡的結論不能直接搬過去。
+- **量的都是四人十胡，幾乎都是預設的結算**。兩人桌、三人桌和八胡的規則 tsap-oo 都有，電腦的打法卻大多是照四人十胡調的。小桌每個人輪到的次數多，公開的牌輪得到自己吃的機會也高得多，書裡的結論不能直接搬過去。
 - **擬合估的是平均行情**。它比較的是不同的手牌，每一項只給一個價錢，項和項之間的牽連沒有算進去。照這些價錢調出來的電腦沒有比較強。
 - **成對比較量的是整套打法的一處改動**。它說明這處改動在這個電腦身上有用，搬到別的打法上不保證一樣。
