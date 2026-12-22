@@ -75,6 +75,7 @@
 | [對子能吃幾個](material/pairs.md) | 超支的對子吃了 18.8% | 桌面版 `ExpectBot` 坐一家，另外三家 `HeuristicBot` | 20,000 | 1796461521 | `8dc900b` |
 | [對子能吃幾個](material/pairs.md) | 超支的對子原本吃了 24.9% | 同上 | 20,000 | 1797200000 | `b95dde4` |
 | [各地規則](variants.md) | 兩張同色配一張異色的兵卒，打單張和打對子打平的倍數 | 自對局，桌面版 `ExpectBot`，底 1 加點花，每次時機重洗 32 次 | 600,000 | 1797717061 | `accdd51`，加上 `855c2a9` 的 `soldiers` |
+| [聽牌](waiting.md) | 預設的結算下，兩張同色配一張異色的兵卒打平的倍數 | 同上，沒有底和點花 | 600,000 | 1797840000 | `2ac7642` |
 | [各地規則](variants.md) | 一局摸 12 張、流局 3.2%、3.5%、3.8% | 自對局，`HeuristicBot` | 每種桌 2,000 | 7 | `107032c` |
 
 ```sh
@@ -92,6 +93,8 @@ BOT=desktop cargo run --release --example overspend -- 20000 2101500000 > pairs.
 python3 research/overspend.py pairs.csv waiting.csv
 BOT=desktop cargo run --release --example dealer -- 20000 1807100000
 cargo run --release --features peek --example soldiers -- 600000 1797717061 32 > soldiers.csv
+python3 research/soldiers.py soldiers.csv
+cargo run --release --features peek --example soldiers -- 600000 1797840000 32 0 > soldiers.csv
 python3 research/soldiers.py soldiers.csv
 ```
 
